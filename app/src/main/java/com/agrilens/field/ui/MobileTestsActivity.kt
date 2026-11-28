@@ -75,8 +75,8 @@ class MobileTestsActivity : AppCompatActivity() {
             item.textMeta.text = listOfNotNull(test.farm_name, formatTime(test.created_at)).joinToString(" · ")
 
             val (state, color) = when {
-                test.isSynced -> getString(R.string.mobile_tests_state_synced, test.synced_sample_id ?: 0L) to R.color.agrilens_green
-                MobileColorimetry.isComplete(test) -> getString(R.string.mobile_tests_state_ready) to R.color.agrilens_amber
+                test.isSynced -> getString(R.string.mobile_tests_state_synced, test.synced_sample_id ?: 0L) to R.color.text_green
+                MobileColorimetry.isComplete(test) -> getString(R.string.mobile_tests_state_ready) to R.color.text_amber
                 else -> getString(R.string.mobile_tests_state_progress, MobileColorimetry.capturesDone(test)) to R.color.text_muted
             }
             item.textState.text = state

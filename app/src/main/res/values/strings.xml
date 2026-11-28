@@ -155,4 +155,39 @@
     <string name="result_title">Analysis Result</string>
     <string name="result_open_link_error">Could not open this link.</string>
     <string name="result_downloading">Downloading %1$s…</string>
+
+    <!-- Farm boundary mapping -->
+    <string name="map_boundary_button">Map farm boundary</string>
+    <string name="map_boundary_button_drafts">Map farm boundary (%1$d not uploaded)</string>
+    <string name="boundary_title">Farm boundary</string>
+    <string name="boundary_capture">Capture this corner</string>
+    <string name="boundary_capturing">Averaging GPS… %1$d of %2$d readings</string>
+    <string name="boundary_waiting_fix">Waiting for GPS lock…</string>
+    <string name="boundary_save">Save boundary</string>
+    <string name="boundary_clear">Clear all</string>
+    <string name="boundary_clear_confirm">Remove all corners of this boundary?</string>
+    <string name="boundary_discard_draft">Discard</string>
+    <string name="boundary_discard_confirm">Discard the boundary captured on this phone and reload the saved one?</string>
+    <string name="boundary_points_title">Corners (walk around the farm edge in order)</string>
+    <string name="boundary_no_points">No corners yet. Stand on the first corner of the farm and tap Capture.</string>
+    <string name="boundary_remove_point">Remove corner</string>
+    <string name="boundary_gps_starting">Starting GPS…</string>
+    <string name="boundary_gps_ready">GPS ready · accuracy ±%1$d m</string>
+    <string name="boundary_gps_weak">Weak GPS · ±%1$d m. Stay in the open, away from trees and roofs.</string>
+    <string name="boundary_gps_off">Location (GPS) is turned off on this phone.</string>
+    <string name="boundary_gps_turn_on">Turn on location</string>
+    <string name="boundary_permission_needed">AgriLens Field needs precise location to map the farm.</string>
+    <string name="boundary_permission_approximate">Only approximate location is allowed. Turn on "Use precise location" for AgriLens Field.</string>
+    <string name="boundary_permission_grant">Allow location</string>
+    <string name="boundary_open_settings">Open app settings</string>
+    <string name="boundary_no_gps_hw">This phone has no GPS receiver.</string>
+    <string name="boundary_draft_banner">Captured on this phone %1$s, not uploaded yet.</string>
+    <string name="boundary_saved">Boundary saved.</string>
+    <string name="boundary_saved_offline">No signal. The boundary is kept on this phone. Tap Save again when you have signal.</string>
+    <string name="boundary_offline_start">Offline: you can still capture. The boundary is kept on this phone until you save it with signal.</string>
+    <string name="boundary_conflict_title">Boundary changed on the website</string>
+    <string name="boundary_conflict_message">The website has a boundary for this farm with %1$d corners. Replace it with the %2$d corners captured on this phone?</string>
+    <string name="boundary_conflict_replace">Replace</string>
+    <string name="boundary_conflict_use_website">Use website version</string>
+    <string name="boundary_save_error">Could not save the boundary.</string>
 </resources>

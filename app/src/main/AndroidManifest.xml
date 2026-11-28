@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android only grants USB access to a UVC (video) device to apps holding CAMERA. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Farm boundary mapping reads the phone's own GPS receiver (works without mobile data). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Lets the app request A-GPS orbit data so the first GPS lock is faster (normal permission). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
 
     <!-- Pulled in by the UVCAndroid library but not used by this app. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
@@ -21,6 +26,9 @@
         tools:node="replace" />
     <uses-feature
         android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
         android:required="false" />
 
     <application
@@ -93,6 +101,11 @@
         <activity
             android:name=".ui.TaskListActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.BoundaryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <activity
             android:name=".ui.ProbeReadActivity"

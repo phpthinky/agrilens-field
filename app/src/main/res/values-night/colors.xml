@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="agrilens_bg">#121412</color>
+    <color name="text_muted">#A1A8B3</color>
+    <color name="surface">#1E221E</color>
+    <color name="text_primary">#E8EAED</color>
+    <color name="text_green">#81C784</color>
+    <color name="text_red">#EF9A9A</color>
+    <color name="text_amber">#FBBF24</color>
+    <color name="warn_bg">#3A2E12</color>
+    <color name="warn_text">#FCD34D</color>
+    <color name="canvas_bg">#1A1F1A</color>
+    <color name="button_disabled_bg">#3A403A</color>
+    <color name="button_disabled_text">#B8BDC4</color>
+</resources>

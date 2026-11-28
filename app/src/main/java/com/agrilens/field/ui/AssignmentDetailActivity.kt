@@ -9,6 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import com.agrilens.field.R
 import com.agrilens.field.databinding.ActivityAssignmentDetailBinding
 import com.agrilens.field.model.Assignment
+import com.agrilens.field.model.FarmSize
 import com.agrilens.field.network.ApiClient
 import com.agrilens.field.storage.SessionStore
 import kotlinx.coroutines.launch
@@ -67,7 +68,10 @@ class AssignmentDetailActivity : AppCompatActivity() {
 
     private fun bind(assignment: Assignment) {
         binding.textFarmName.text = assignment.farm.name
-        binding.textFarmMeta.text = "${assignment.farm.farmer_name} — Barangay ${assignment.farm.barangay}"
+        binding.textFarmMeta.text = listOfNotNull(
+            "${assignment.farm.farmer_name} — Barangay ${assignment.farm.barangay}",
+            FarmSize.describe(assignment.farm.area_hectares, assignment.farm.mapped_area_hectares),
+        ).joinToString("\n")
         binding.textScheduledDate.text = "Scheduled: ${formatDate(assignment.scheduled_date)}"
 
         binding.textStatus.text = assignment.status.replace('_', ' ').uppercase(Locale.US)

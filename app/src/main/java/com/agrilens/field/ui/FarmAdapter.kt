@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.agrilens.field.databinding.ItemFarmBinding
+import com.agrilens.field.model.FarmSize
 import com.agrilens.field.model.FarmSummary
 
 class FarmAdapter(
@@ -11,6 +12,12 @@ class FarmAdapter(
 ) : RecyclerView.Adapter<FarmAdapter.ViewHolder>() {
 
     private val items = mutableListOf<FarmSummary>()
+    private var draftFarmIds: Set<Long> = emptySet()
+
+    fun setDraftFarmIds(ids: Set<Long>) {
+        draftFarmIds = ids
+        notifyDataSetChanged()
+    }
 
     fun submitList(newItems: List<FarmSummary>) {
         items.clear()
@@ -36,8 +43,9 @@ class FarmAdapter(
             binding.textName.text = farm.name
             binding.textMeta.text = listOfNotNull(
                 farm.farm_type,
-                farm.area_hectares?.let { "$it ha" },
-            ).joinToString(" · ").ifEmpty { "—" }
+                FarmSize.describe(farm.area_hectares, farm.mapped_area_hectares),
+            ).joinToString(" · ").ifEmpty { "—" } +
+                if (farm.id in draftFarmIds) "\n⚠ Boundary captured on this phone, not uploaded yet" else ""
             binding.textAddress.text = farm.address ?: farm.barangay
             binding.root.setOnClickListener { onClick(farm) }
         }

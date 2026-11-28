@@ -68,7 +68,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:textColor="@color/agrilens_green"
+                        android:textColor="@color/text_green"
                         android:textStyle="bold"
                         tools:text="Scheduled: Oct 12, 2026" />
 

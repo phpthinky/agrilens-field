@@ -14,6 +14,7 @@ import com.agrilens.field.databinding.ItemRecentActivityBinding
 import com.agrilens.field.model.RecentActivity
 import com.agrilens.field.network.ApiClient
 import com.agrilens.field.storage.SessionStore
+import com.agrilens.field.storage.BoundaryDraftStore
 import com.agrilens.field.storage.TestStore
 import com.agrilens.field.storage.ConfigStore
 import com.agrilens.field.colorimetry.ColorimetricRepository
@@ -41,6 +42,10 @@ class DashboardActivity : AppCompatActivity() {
         binding.btnPendingTasks.setOnClickListener {
             startActivity(Intent(this, AssignmentListActivity::class.java))
         }
+        binding.btnMapBoundary.setOnClickListener {
+            startActivity(Intent(this, BarangayListActivity::class.java)
+                .putExtra(FarmListActivity.EXTRA_MODE, FarmListActivity.MODE_MAP))
+        }
         binding.btnMobileTests.setOnClickListener {
             startActivity(Intent(this, MobileTestsActivity::class.java))
         }
@@ -66,6 +71,9 @@ class DashboardActivity : AppCompatActivity() {
 
     /** Count colorimetric tests on this phone still waiting to be synced. */
     private fun renderMobileTests() {
+        val drafts = BoundaryDraftStore(this).farmIds().size
+        binding.btnMapBoundary.text = if (drafts > 0) getString(R.string.map_boundary_button_drafts, drafts)
+            else getString(R.string.map_boundary_button)
         val unsynced = TestStore(this).list().count { !it.isSynced }
         binding.btnMobileTests.text = if (unsynced > 0) {
             getString(R.string.mobile_tests_button_unsynced, unsynced)

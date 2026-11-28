@@ -11,6 +11,7 @@ import com.agrilens.field.R
 import com.agrilens.field.databinding.ActivityFarmListBinding
 import com.agrilens.field.model.FarmSummary
 import com.agrilens.field.network.ApiClient
+import com.agrilens.field.storage.BoundaryDraftStore
 import com.agrilens.field.storage.SessionStore
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -52,9 +53,20 @@ class FarmListActivity : AppCompatActivity() {
         loadFarms()
     }
 
+    override fun onResume() {
+        super.onResume()
+        adapter.setDraftFarmIds(BoundaryDraftStore(this).farmIds()) // returning from the boundary screen
+    }
+
     private fun openFarm(farm: FarmSummary) {
         val farmMeta = "$farmerName — Barangay ${farm.barangay}"
-        val targetIntent = if (mode == MODE_SCHEDULE) {
+        val targetIntent = if (mode == MODE_MAP) {
+            Intent(this, BoundaryActivity::class.java).apply {
+                putExtra(BoundaryActivity.EXTRA_FARM_ID, farm.id)
+                putExtra(BoundaryActivity.EXTRA_FARM_NAME, farm.name)
+                putExtra(BoundaryActivity.EXTRA_FARM_META, farmMeta)
+            }
+        } else if (mode == MODE_SCHEDULE) {
             Intent(this, ScheduleAssignmentActivity::class.java).apply {
                 putExtra(ScheduleAssignmentActivity.EXTRA_FARM_ID, farm.id)
                 putExtra(ScheduleAssignmentActivity.EXTRA_FARM_NAME, farm.name)
@@ -101,5 +113,6 @@ class FarmListActivity : AppCompatActivity() {
         const val EXTRA_MODE = "extra_mode"
         const val MODE_TEST_NOW = "test_now"
         const val MODE_SCHEDULE = "schedule"
+        const val MODE_MAP = "map"
     }
 }

@@ -18,7 +18,7 @@
             android:id="@+id/textFarmName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
+            android:textColor="@color/text_primary"
             android:textSize="17sp"
             android:textStyle="bold"
             tools:text="Dela Cruz Farm" />
@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:textColor="@color/agrilens_green"
+            android:textColor="@color/text_green"
             android:textStyle="bold"
             tools:text="Scheduled Oct 12, 2026" />
 

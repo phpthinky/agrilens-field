@@ -9,12 +9,14 @@ import com.agrilens.field.model.CompleteAssignmentResponse
 import com.agrilens.field.model.CreateAnalysisRequest
 import com.agrilens.field.model.CreateAnalysisResponse
 import com.agrilens.field.model.DashboardResponse
+import com.agrilens.field.model.FarmBoundaryResponse
 import com.agrilens.field.model.FarmListResponse
 import com.agrilens.field.model.FarmerListResponse
 import com.agrilens.field.model.LoginRequest
 import com.agrilens.field.model.LoginResponse
 import com.agrilens.field.model.MobileColorimetricSyncResponse
 import com.agrilens.field.model.ResultLinkResponse
+import com.agrilens.field.model.SaveBoundaryRequest
 import com.agrilens.field.model.ScheduleAssignmentRequest
 import com.agrilens.field.model.ScheduleAssignmentResponse
 import com.agrilens.field.model.TaskListResponse
@@ -25,6 +27,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -91,6 +94,17 @@ interface ApiService {
 
     @POST("samples/{id}/result-link")
     suspend fun getResultLink(@Path("id") sampleId: Long): Response<ResultLinkResponse>
+
+    /** Farm boundary (corners + sizes) for mapping in the app. */
+    @GET("farms/{id}/boundary")
+    suspend fun getBoundary(@Path("id") farmId: Long): Response<FarmBoundaryResponse>
+
+    /** 409 = changed on the website since base_updated_at (resend with force = true to replace). */
+    @PUT("farms/{id}/boundary")
+    suspend fun saveBoundary(
+        @Path("id") farmId: Long,
+        @Body body: SaveBoundaryRequest,
+    ): Response<FarmBoundaryResponse>
 
     @GET("tasks")
     suspend fun listTasks(@Query("status") status: String): Response<TaskListResponse>

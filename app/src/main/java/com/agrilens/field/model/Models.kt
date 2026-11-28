@@ -50,6 +50,7 @@ data class FarmInfo(
     val longitude: String?,
     val farm_type: String? = null,
     val area_hectares: String? = null,
+    val mapped_area_hectares: Double? = null,
 )
 
 data class CompleteAssignmentRequest(
@@ -119,6 +120,7 @@ data class FarmSummary(
     val barangay: String,
     val farm_type: String?,
     val area_hectares: String?,
+    val mapped_area_hectares: Double? = null,
     val latitude: String?,
     val longitude: String?,
 )

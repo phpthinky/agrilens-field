@@ -8,4 +8,15 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="text_muted">#6B7280</color>
+    <!-- Theme-aware colours (dark versions in values-night/colors.xml) -->
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_green">#2E7D32</color>
+    <color name="text_red">#D32F2F</color>
+    <color name="text_amber">#B45309</color>
+    <color name="warn_bg">#FFF7E6</color>
+    <color name="warn_text">#92400E</color>
+    <color name="canvas_bg">#F1F5F1</color>
+    <color name="button_disabled_bg">#D1D5DB</color>
+    <color name="button_disabled_text">#4B5563</color>
 </resources>

@@ -157,7 +157,7 @@ class ColorimetricActivity : AppCompatActivity() {
                 "${parameter.captures}/${parameter.required}"
             }
             item.textProgress.setTextColor(
-                ContextCompat.getColor(this, if (parameter.complete) R.color.agrilens_green else R.color.text_muted)
+                ContextCompat.getColor(this, if (parameter.complete) R.color.text_green else R.color.text_muted)
             )
             item.textMessage.visibility = if (parameter.message.isNullOrBlank()) View.GONE else View.VISIBLE
             item.textMessage.text = parameter.message
@@ -216,7 +216,7 @@ class ColorimetricActivity : AppCompatActivity() {
             )
         }
         binding.textChartsStatus.setTextColor(
-            ContextCompat.getColor(this, if (stored == null || missing.isNotEmpty()) R.color.agrilens_red else R.color.text_muted)
+            ContextCompat.getColor(this, if (stored == null || missing.isNotEmpty()) R.color.text_red else R.color.text_muted)
         )
         binding.btnRefreshCharts.visibility = if (test.isSynced) View.GONE else View.VISIBLE
     }
@@ -234,8 +234,8 @@ class ColorimetricActivity : AppCompatActivity() {
             ContextCompat.getColor(
                 this,
                 when {
-                    test.isSynced -> R.color.agrilens_green
-                    complete && test.sync_error != null -> R.color.agrilens_red
+                    test.isSynced -> R.color.text_green
+                    complete && test.sync_error != null -> R.color.text_red
                     else -> R.color.text_muted
                 },
             )
@@ -266,8 +266,8 @@ class ColorimetricActivity : AppCompatActivity() {
             ContextCompat.getColor(
                 this,
                 when (state) {
-                    UsbWebcam.State.STREAMING -> R.color.agrilens_green
-                    UsbWebcam.State.PERMISSION_DENIED, UsbWebcam.State.ERROR -> R.color.agrilens_red
+                    UsbWebcam.State.STREAMING -> R.color.text_green
+                    UsbWebcam.State.PERMISSION_DENIED, UsbWebcam.State.ERROR -> R.color.text_red
                     else -> R.color.text_muted
                 },
             )
@@ -440,7 +440,7 @@ class ColorimetricActivity : AppCompatActivity() {
     private fun startTimer() {
         val seconds = reactionSeconds()
         timer?.cancel()
-        binding.textTimer.setTextColor(ContextCompat.getColor(this, R.color.agrilens_amber))
+        binding.textTimer.setTextColor(ContextCompat.getColor(this, R.color.text_amber))
         timer = object : CountDownTimer(seconds * 1000L, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
                 binding.textTimer.text = formatSeconds(((millisUntilFinished + 999) / 1000).toInt())
@@ -448,7 +448,7 @@ class ColorimetricActivity : AppCompatActivity() {
 
             override fun onFinish() {
                 binding.textTimer.setText(R.string.colorimetric_timer_done)
-                binding.textTimer.setTextColor(ContextCompat.getColor(this@ColorimetricActivity, R.color.agrilens_green))
+                binding.textTimer.setTextColor(ContextCompat.getColor(this@ColorimetricActivity, R.color.text_green))
             }
         }.start()
     }

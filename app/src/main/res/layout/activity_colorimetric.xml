@@ -150,7 +150,7 @@
                         android:id="@+id/textSelectedTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/agrilens_green"
+                        android:textColor="@color/text_green"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         tools:text="Nitrogen (N) — capture 2 of 3" />
@@ -193,7 +193,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="@color/agrilens_red"
+                        android:textColor="@color/text_red"
                         android:visibility="gone"
                         tools:text="Could not upload the photo." />
 
@@ -212,7 +212,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
                         android:text="@string/colorimetric_reset"
-                        android:textColor="@color/agrilens_red"
+                        android:textColor="@color/text_red"
                         android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -225,7 +225,8 @@
                 android:enabled="false"
                 android:padding="14dp"
                 android:text="@string/colorimetric_analyze"
-                app:backgroundTint="@color/agrilens_green_dark" />
+                app:backgroundTint="@color/button_primary_bg"
+            android:textColor="@color/button_primary_text" />
 
             <TextView
                 android:id="@+id/textAnalyzeHint"
@@ -243,7 +244,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface"
         android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -260,7 +261,7 @@
             android:layout_weight="1"
             android:padding="14dp"
             android:text="@string/colorimetric_cancel"
-            android:textColor="@color/agrilens_red"
+            android:textColor="@color/text_red"
             app:strokeColor="@color/agrilens_red" />
 
         <com.google.android.material.button.MaterialButton
