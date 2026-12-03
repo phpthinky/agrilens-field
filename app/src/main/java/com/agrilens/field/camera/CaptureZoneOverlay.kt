@@ -9,11 +9,10 @@ import android.util.AttributeSet
 import android.view.View
 
 /**
- * Alignment guide over the webcam preview: a narrow vertical strip where the
- * reagent tube must stand. It matches what the server actually measures
- * (SnapshotColorService on a 320×240 frame): the middle 40 % of the tube's
- * width, or for a colorless liquid a 30/320-wide centre strip, skipping the
- * top and bottom 10 % (cap, tube base).
+ * Alignment guide over the webcam preview: a square over the spot where the
+ * reagent liquid sits in the colorimeter box. Its top and bottom are the rows
+ * the colour is measured from (SnapshotColorService LIQUID_TOP/LIQUID_BOTTOM,
+ * 56–86 % down the frame); it is as wide as it is tall.
  *
  * Drawn over [target]'s bounds (the video), not this view's, so it stays
  * aligned when the preview is letterboxed.
@@ -56,24 +55,24 @@ class CaptureZoneOverlay @JvmOverloads constructor(
         if (w <= 0f || h <= 0f) return
 
         val cx = left + w * (0.5f + OFFSET_FRACTION)
-        val half = w * STRIP_FRACTION / 2f
-        val y1 = top + h * MARGIN
-        val y2 = top + h * (1f - MARGIN)
+        val y1 = top + h * LIQUID_TOP
+        val y2 = top + h * LIQUID_BOTTOM
+        val half = (y2 - y1) / 2f
 
         canvas.drawRect(cx - half, y1, cx + half, y2, stripPaint)
+        // Dashed centre line above and below the square, to line the tube up.
         canvas.drawLine(cx, top, cx, y1, centerPaint)
         canvas.drawLine(cx, y2, cx, top + h, centerPaint)
     }
 
     companion object {
-        /** Same as SnapshotColorService::STRIP. */
-        private const val STRIP_FRACTION = 30f / 320f
-        /** Same as SnapshotColorService::MARGIN. */
-        private const val MARGIN = 0.10f
+        /** Same as SnapshotColorService::LIQUID_TOP / LIQUID_BOTTOM. */
+        private const val LIQUID_TOP = 0.56f
+        private const val LIQUID_BOTTOM = 0.86f
         /**
          * The colorimeter box holds the tube slightly left of the camera's centre
          * (~25 px on a 1080 px-wide preview), so the guide is shifted to sit on it.
-         * Display only: the server's colorless fallback strip still uses the true centre.
+         * Display only: the colour pick finds the tube itself.
          */
         private const val OFFSET_FRACTION = -25f / 1080f
     }

@@ -33,7 +33,9 @@ object SnapshotColor {
     const val CANVAS_WIDTH = 320
     const val CANVAS_HEIGHT = 240
 
-    private const val MARGIN = 0.10
+    /** Rows measured — where the liquid sits in the box; same as SnapshotColorService. */
+    private const val LIQUID_TOP = 0.56
+    private const val LIQUID_BOTTOM = 0.86
     private const val BAND = 4
     private const val SMOOTH = 2
     private const val SAT_MIN = 40.0
@@ -65,8 +67,8 @@ object SnapshotColor {
         val gg = IntArray(w * h) { (canvas[it] shr 8) and 0xFF }
         val bb = IntArray(w * h) { canvas[it] and 0xFF }
 
-        val top = ColorScience.phpRoundInt(h * MARGIN)
-        val bottom = h - top
+        val top = ColorScience.phpRoundInt(h * LIQUID_TOP)
+        val bottom = ColorScience.phpRoundInt(h * LIQUID_BOTTOM)
 
         val bands = mutableListOf<IntArray>() // [y, x1, x2]
         var total = 0
